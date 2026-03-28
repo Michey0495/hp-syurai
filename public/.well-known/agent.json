@@ -1,0 +1,23 @@
+{
+  "name": "衆來（しゅうらい）",
+  "description": "北海道帯広市のラーメン店。名店「寶來」の味を継承。",
+  "url": "https://hp-syurai.vercel.app",
+  "provider": {
+    "organization": "EZOAI",
+    "url": "https://ezoai.jp"
+  },
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "shop-info",
+      "name": "店舗情報",
+      "description": "衆來の店舗情報（住所、電話、営業時間、メニュー）を提供"
+    }
+  ]
+}

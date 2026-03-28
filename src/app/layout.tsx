@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hp-syurai.vercel.app"),
   title: "衆來（しゅうらい）| 北海道帯広市のラーメン",
   description:
     "北海道帯広市の衆來（しゅうらい）。閉店した名店「寶來」の味を受け継ぎ、自家製麺と豚骨魚介スープにこだわるラーメン店。鶏醤油・まろやか味噌・辛味噌が人気。",
@@ -33,7 +34,57 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Restaurant",
+              name: "衆來（しゅうらい）",
+              description:
+                "閉店した名店「寶來」の味を受け継ぎ、自家製麺と豚骨魚介スープにこだわるラーメン店。",
+              servesCuisine: "ラーメン",
+              priceRange: "¥999〜¥1999",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "西17条南37丁目1-2",
+                addressLocality: "帯広市",
+                addressRegion: "北海道",
+                postalCode: "080-0837",
+                addressCountry: "JP",
+              },
+              telephone: "0155-29-4033",
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Thursday", "Friday", "Saturday", "Sunday"],
+                  opens: "11:00",
+                  closes: "14:30",
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Thursday", "Friday", "Saturday", "Sunday"],
+                  opens: "17:00",
+                  closes: "20:00",
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Tuesday"],
+                  opens: "11:00",
+                  closes: "14:30",
+                },
+              ],
+              url: "https://hp-syurai.vercel.app",
+              sameAs: [
+                "https://www.instagram.com/ramen_syurai/",
+                "https://page.line.me/128uxpvf",
+              ],
+            }),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

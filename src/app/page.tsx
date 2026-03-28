@@ -305,7 +305,7 @@ export default function Home() {
           {/* Map */}
           <div className="aspect-[4/3] md:aspect-auto md:min-h-[400px] overflow-hidden">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2920.0!2d143.1700!3d42.8800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f736c1e3e8b1111%3A0x1111111111111111!2z6KGG5L6G!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp"
+              src="https://www.google.com/maps?q=衆來+北海道帯広市西17条南37丁目1-2&output=embed&hl=ja"
               width="100%"
               height="100%"
               style={{
