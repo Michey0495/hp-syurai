@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import PhoneBar from "@/components/PhoneBar";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hp-syurai.vercel.app"),
-  title: "衆來（しゅうらい）| 北海道帯広市のラーメン",
+  title: {
+    default: "衆來（しゅうらい）| 北海道帯広市のラーメン",
+    template: "%s | 衆來（しゅうらい）",
+  },
   description:
     "北海道帯広市の衆來（しゅうらい）。閉店した名店「寶來」の味を受け継ぎ、自家製麺と豚骨魚介スープにこだわるラーメン店。鶏醤油・まろやか味噌・辛味噌が人気。",
   openGraph: {
@@ -58,13 +64,25 @@ export default function RootLayout({
               openingHoursSpecification: [
                 {
                   "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Thursday", "Friday", "Saturday", "Sunday"],
+                  dayOfWeek: [
+                    "Monday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
                   opens: "11:00",
                   closes: "14:30",
                 },
                 {
                   "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Thursday", "Friday", "Saturday", "Sunday"],
+                  dayOfWeek: [
+                    "Monday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
                   opens: "17:00",
                   closes: "20:00",
                 },
@@ -83,7 +101,10 @@ export default function RootLayout({
             }),
           }}
         />
-        {children}
+        <Navigation />
+        <main>{children}</main>
+        <Footer />
+        <PhoneBar />
       </body>
     </html>
   );
